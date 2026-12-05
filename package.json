@@ -30,7 +30,7 @@
     "@types/bcrypt": "^6.0.0",
     "@types/koa": "^3.0.1",
     "@types/lodash": "^4.17.24",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.11",
     "@types/passport-jwt": "^4.0.1",
     "@types/passport-local": "^1.0.38",
     "@types/pg": "^8.16.0",
@@ -40,10 +40,10 @@
     "mwtsc": "^1.16.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.21.0",
-    "typescript": "~6.0.2"
+    "typescript": "~6.0.3"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=26.0.0"
   },
   "pnpm": {
     "ignoredBuiltDependencies": [
