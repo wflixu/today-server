@@ -1,17 +1,20 @@
 {
   "compileOnSave": true,
   "compilerOptions": {
-    "target": "es2018",
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "target": "esnext",
+    "module": "NodeNext",
+    "moduleResolution": "nodenext",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "inlineSourceMap": true,
     "noImplicitThis": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "strictPropertyInitialization": false,
+    "strictNullChecks": false,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "stripInternal": true,
-    "skipLibCheck": true,
     "pretty": true,
     "declaration": true,
     "forceConsistentCasingInFileNames": true,
@@ -19,6 +22,7 @@
       "./typings",
       "./node_modules/@types"
     ],
+    "rootDir": "src",
     "outDir": "dist"
   },
   "exclude": [
