@@ -3,7 +3,6 @@ import { UserService } from '../service/user.service';
 import { LocalPassportMiddleware } from '../middleware/local.middleware';
 import { Context } from '@midwayjs/koa';
 import * as _ from 'lodash';
-import { SmsService } from 'midway-tencent-cloud-sms';
 import { User } from '../entity/User';
 import { AuthService } from '../service/auth.service';
 
@@ -17,8 +16,8 @@ export class AuthController {
   @Inject()
   authService: AuthService;
 
-  @Inject()
-  smsService: SmsService;
+  // 短信发送目前是注释状态，不需要注入 CloudService：
+  // 否则登录请求会连带初始化短信客户端（配置缺失时直接 500）
 
   @Post('/login', {
     middleware: [LocalPassportMiddleware],
