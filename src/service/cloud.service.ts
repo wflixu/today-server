@@ -21,12 +21,16 @@ export class CloudService {
 
   smsClient: Client = null;
 
-  @Config('tencentCloudSMS')
+  @Config('tencentCloudSms')
   tencentCloudConfig: Record<string, any>;
 
   @Init()
   init() {
-    this.logger.info(this.tencentCloudConfig);
+    // 注意：这里绝对不能打印 tencentCloudConfig 整体，里面含 secretKey
+    if (!this.tencentCloudConfig) {
+      this.logger.warn('[sms] 未找到 tencentCloudSms 配置，短信发送不可用');
+      return;
+    }
     // @ts-ignore
     this.smsClient = new Client({
       credential: {

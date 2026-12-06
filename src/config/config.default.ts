@@ -28,19 +28,23 @@ export default {
     session: false,
   },
   jwtPassport: {
+    // 只放行「确实需要匿名访问」的地址。
+    // 注意这里是前缀匹配（ctx.path.startsWith），写 '/user' 会连带放行
+    // /user/:id、POST /user、DELETE /user/:id 整套 CRUD —— 之前就是这么漏的。
     ignore: [
       '/passport/login',
-      '/passport/sms',
-      '/passport/sign',
-      '/release/',
-      '/chunk/show',
-      '/chunk/down',
-      '/chunk/imgs',
-      '/user',
+      '/release/', // App 更新检查
+      '/chunk/show', // 图片内联展示
+      '/chunk/imgs', // 壁纸列表
       '/ping',
       '/wallpaper',
       '/ip',
       '/ai/',
+      // 以下路径已收紧为「需登录」，故移出白名单：
+      //   /passport/sign  注册（连同下面那条，关闭匿名注册）
+      //   /passport/sms   短信验证码（当前实现会把验证码直接返回给调用方）
+      //   /user/**        用户增删改查
+      //   /chunk/down     文件下载
     ],
   },
   tencentCloudSms: {

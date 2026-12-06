@@ -1,11 +1,11 @@
-import { App, Inject, Provide, Scope, ScopeEnum, Config } from '@midwayjs/core';
+import { MainApp, Inject, Provide, Scope, ScopeEnum, Config } from '@midwayjs/core';
 import { Client } from 'pg';
 import { IConnection } from '../interface';
 import { Application, Context } from '@midwayjs/koa';
 
 @Provide()
 export class PgmateService {
-  @App()
+  @MainApp()
   app: Application;
 
   @Inject()
